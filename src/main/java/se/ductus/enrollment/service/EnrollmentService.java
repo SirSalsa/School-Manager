@@ -16,7 +16,6 @@ public class EnrollmentService {
         this.enrollmentRepository = enrollmentRepository;
     }
 
-    // Get all enrollments
     public List<Enrollment> getEnrollments() {
         return enrollmentRepository.listAll()
                 .stream()
@@ -24,25 +23,20 @@ public class EnrollmentService {
                 .toList();
     }
 
-    // Search all enrollments with optional filters; grade, passing etc.
-
-    // Get all enrolled courses for a specific student
     public List<StudentEnrollment> getStudentEnrollments(Long studentId) {
         return enrollmentRepository.findByStudentId(studentId);
     }
 
-    // Get all students enrolled for a course
     public List<CourseEnrollment> getCourseEnrollments(Long courseId) {
         return enrollmentRepository.findByCourseId(courseId);
     }
 
-    // Register a student on a course
     @Transactional
     public Enrollment enrollStudent(EnrollmentCreateRequest request) {
         return enrollmentRepository.createEnrollment(request);
     }
 
-    // Update a students grade on a course
-
-    // Remove a student from a course
+    // TODO: Add enrollment search filters for grade and passing status.
+    // TODO: Update a student's grade for a course.
+    // TODO: Remove a student from a course.
 }

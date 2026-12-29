@@ -22,7 +22,7 @@ public class CourseResource {
     @GET
     @Produces(MediaType.APPLICATION_JSON)
     @Operation(summary = "Get a list of all courses.")
-    public List<Course> courses() {
+    public List<Course> getCourses() {
         return courseService.getCourses();
     }
 }

@@ -22,7 +22,7 @@ public class StudentResource {
     @GET
     @Produces(MediaType.APPLICATION_JSON)
     @Operation(summary = "Get a list of all students.")
-    public List<Student> students() {
+    public List<Student> getStudents() {
         return studentService.getStudents();
     }
 
@@ -30,7 +30,7 @@ public class StudentResource {
     @Path("/{id}")
     @Produces(MediaType.APPLICATION_JSON)
     @Operation(summary = "Get a student by ID.")
-    public Student student(Long id) {
+    public Student getStudent(Long id) {
         return studentService.getStudent(id);
     }
 

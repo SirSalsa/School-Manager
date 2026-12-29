@@ -1,12 +1,10 @@
 package se.ductus.enrollment.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import io.quarkus.hibernate.orm.panache.common.NestedProjectedClass;
-import io.quarkus.hibernate.orm.panache.common.ProjectedFieldName;
 
 @NestedProjectedClass
 public record CourseSummary(
-        @ProjectedFieldName("id")
-        Long courseId,
-        @ProjectedFieldName("name")
-        String courseName
+        @JsonProperty("courseId") Long id,
+        @JsonProperty("courseName") String name
 ) {}
