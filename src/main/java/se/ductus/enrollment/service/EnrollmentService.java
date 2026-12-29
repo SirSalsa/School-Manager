@@ -1,8 +1,7 @@
 package se.ductus.enrollment.service;
 
 import jakarta.enterprise.context.ApplicationScoped;
-import se.ductus.enrollment.dto.CourseEnrollment;
-import se.ductus.enrollment.dto.Enrollment;
+import se.ductus.enrollment.dto.*;
 import se.ductus.enrollment.entity.EnrollmentEntity;
 import se.ductus.enrollment.repository.EnrollmentRepository;
 
@@ -27,13 +26,9 @@ public class EnrollmentService {
 
     // Search all enrollments with optional filters; grade, passing etc.
 
-    // Get all enrollments for a specific student
-    public List<Enrollment> getStudentEnrollments(Long studentId) {
-        return enrollmentRepository.find("student.id", studentId)
-                .list()
-                .stream()
-                .map(EnrollmentEntity::toDto)
-                .toList();
+    // Get all enrolled courses for a specific student
+    public List<StudentEnrollment> getStudentEnrollments(Long studentId) {
+        return enrollmentRepository.findByStudentId(studentId);
     }
 
     // Get all students enrolled for a course
