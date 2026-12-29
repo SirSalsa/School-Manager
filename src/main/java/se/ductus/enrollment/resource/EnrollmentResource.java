@@ -3,6 +3,7 @@ package se.ductus.enrollment.resource;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
+import se.ductus.enrollment.dto.CourseEnrollment;
 import se.ductus.enrollment.dto.Enrollment;
 import se.ductus.enrollment.service.EnrollmentService;
 
@@ -25,9 +26,16 @@ public class EnrollmentResource {
     }
 
     @GET
-    @Path("/{studentId}")
+    @Path("/student/{studentId}")
     @Produces(MediaType.APPLICATION_JSON)
     public List<Enrollment> getEnrollments(@PathParam("studentId") Long studentId) {
         return enrollmentService.getStudentEnrollments(studentId);
+    }
+
+    @GET
+    @Path("/course/{courseId}")
+    @Produces(MediaType.APPLICATION_JSON)
+    public List<CourseEnrollment> getCourseEnrollments(@PathParam("courseId") Long courseId) {
+        return enrollmentService.getCourseEnrollments(courseId);
     }
 }

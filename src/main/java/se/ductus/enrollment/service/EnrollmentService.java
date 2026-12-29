@@ -1,10 +1,12 @@
 package se.ductus.enrollment.service;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import se.ductus.enrollment.dto.CourseEnrollment;
 import se.ductus.enrollment.dto.Enrollment;
 import se.ductus.enrollment.entity.EnrollmentEntity;
 import se.ductus.enrollment.repository.EnrollmentRepository;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @ApplicationScoped
@@ -35,6 +37,9 @@ public class EnrollmentService {
     }
 
     // Get all students enrolled for a course
+    public List<CourseEnrollment> getCourseEnrollments(Long courseId) {
+        return enrollmentRepository.findByCourseId(courseId);
+    }
 
     // Register a student on a course
 
