@@ -26,6 +26,12 @@ public class EnrollmentEntity {
     @Column(nullable = false)
     private Grade grade = Grade.NONE;
 
+    public EnrollmentEntity(StudentEntity student, CourseEntity course, Grade grade) {
+        this.student = student;
+        this.course = course;
+        this.grade = grade;
+    }
+
     public Enrollment toDto(){
         return new Enrollment(id, student.id, course.id, grade);
     }

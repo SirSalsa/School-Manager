@@ -37,4 +37,11 @@ public class EnrollmentResource {
     public List<CourseEnrollment> getCourseEnrollments(@PathParam("courseId") Long courseId) {
         return enrollmentService.getCourseEnrollments(courseId);
     }
+
+    @POST
+    @Produces(MediaType.APPLICATION_JSON)
+    @Consumes(MediaType.APPLICATION_JSON)
+    public Enrollment createEnrollment(EnrollmentCreateRequest request) {
+        return enrollmentService.enrollStudent(request);
+    }
 }

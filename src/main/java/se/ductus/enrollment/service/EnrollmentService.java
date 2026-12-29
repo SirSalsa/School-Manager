@@ -1,11 +1,11 @@
 package se.ductus.enrollment.service;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.transaction.Transactional;
 import se.ductus.enrollment.dto.*;
 import se.ductus.enrollment.entity.EnrollmentEntity;
 import se.ductus.enrollment.repository.EnrollmentRepository;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @ApplicationScoped
@@ -37,6 +37,10 @@ public class EnrollmentService {
     }
 
     // Register a student on a course
+    @Transactional
+    public Enrollment enrollStudent(EnrollmentCreateRequest request) {
+        return enrollmentRepository.createEnrollment(request);
+    }
 
     // Update a students grade on a course
 
