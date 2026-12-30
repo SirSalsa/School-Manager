@@ -29,6 +29,10 @@ public class AbsenceResource {
     @Produces(MediaType.APPLICATION_JSON)
     @Operation(summary = "Get all of a student's absences.")
     public List<Absence> getAbsences(@QueryParam("studentId") Long studentId) {
+        if (studentId <= 0){
+            throw  new BadRequestException("Student ID must be greater than 0.");
+        }
+
         return absenceService.getStudentAbsences(studentId);
     }
 }
