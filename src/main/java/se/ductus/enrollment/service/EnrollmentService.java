@@ -37,8 +37,6 @@ public class EnrollmentService {
         return enrollmentRepository.createEnrollment(request);
     }
 
-    // TODO: Add enrollment search filters for grade and passing status.
-
     @Transactional
     public Enrollment updateEnrollment(EnrollmentUpdateRequest request) {
         EnrollmentEntity entity = enrollmentRepository.findById(request.id());

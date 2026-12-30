@@ -96,3 +96,31 @@ VALUES
     (20, 1, 'D'),
     (21, 5, 'A'),
     (22, 7, 'C');
+
+-- 4. Absences
+INSERT INTO absences (student_id, reporter, date, duration, absence_type)
+VALUES
+    (1, 'Anna Nilsson', '2026-12-01', 2700000000000, 'EXCUSED'),
+    (1, 'Anna Nilsson', '2026-12-08', 3600000000000, 'UNEXCUSED'),
+    (2, 'Erik Johansson', '2026-12-02', 7200000000000, 'EXCUSED'),
+    (3, 'Maria Lindberg', '2026-12-03', 1800000000000, 'UNEXCUSED'),
+    (3, 'Maria Lindberg', '2026-12-04', 3600000000000, 'UNEXCUSED'),
+    (3, 'Anna Nilsson', '2026-12-09', 21600000000000, 'EXCUSED'),
+    (5, 'Erik Johansson', '2026-12-01', 5400000000000, 'EXCUSED'),
+    (7, 'Maria Lindberg', '2026-12-07', 2700000000000, 'UNEXCUSED'),
+    (8, 'Anna Nilsson', '2026-12-08', 3600000000000, 'UNEXCUSED'),
+    (8, 'Erik Johansson', '2026-12-09', 7200000000000, 'UNEXCUSED'),
+    (8, 'Maria Lindberg', '2026-12-10', 21600000000000, 'UNEXCUSED'),
+    (9, 'Anna Nilsson', '2026-12-02', 1800000000000, 'EXCUSED'),
+    (10, 'Erik Johansson', '2026-12-03', 5400000000000, 'EXCUSED'),
+    (12, 'Maria Lindberg', '2026-12-04', 21600000000000, 'EXCUSED'),
+    (12, 'Maria Lindberg', '2026-12-07', 21600000000000, 'EXCUSED'),
+    (13, 'Anna Nilsson', '2026-12-08', 900000000000, 'UNEXCUSED'),
+    (14, 'Erik Johansson', '2026-12-09', 2700000000000, 'EXCUSED'),
+    (16, 'Maria Lindberg', '2026-12-10', 3600000000000, 'EXCUSED'),
+    (17, 'Anna Nilsson', '2026-12-11', 7200000000000, 'UNEXCUSED'),
+    (17, 'Erik Johansson', '2026-12-14', 5400000000000, 'UNEXCUSED'),
+    (18, 'Maria Lindberg', '2026-12-14', 1800000000000, 'EXCUSED'),
+    (20, 'Anna Nilsson', '2026-12-15', 2700000000000, 'EXCUSED'),
+    (21, 'Erik Johansson', '2026-12-16', 3600000000000, 'UNEXCUSED'),
+    (22, 'Maria Lindberg', '2026-12-17', 21600000000000, 'EXCUSED');
