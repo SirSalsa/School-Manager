@@ -1,6 +1,7 @@
 package se.ductus.absence.entity;
 
 import jakarta.persistence.*;
+import se.ductus.absence.dto.Absence;
 import se.ductus.absence.enums.AbsenceType;
 import se.ductus.student.entity.StudentEntity;
 
@@ -31,4 +32,8 @@ public class AbsenceEntity {
     @Enumerated(EnumType.STRING)
     @Column(name = "absence_type", nullable = false)
     private AbsenceType absenceType;
+
+    public Absence toDto() {
+        return new Absence(id, student.id, reporter, date, duration, absenceType);
+    }
 }
