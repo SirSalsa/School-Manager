@@ -49,4 +49,19 @@ public class EnrollmentResource {
     public Enrollment createEnrollment(EnrollmentCreateRequest request) {
         return enrollmentService.enrollStudent(request);
     }
+
+    @PATCH
+    @Produces(MediaType.APPLICATION_JSON)
+    @Operation(summary = "Update a student's grade in an enrolled course.")
+    public Enrollment updateEnrollment(EnrollmentUpdateRequest request) {
+        return enrollmentService.updateEnrollment(request);
+    }
+
+    @DELETE
+    @Path("/{enrollmentId}")
+    @Produces(MediaType.APPLICATION_JSON)
+    @Operation(summary = "Remove a student's enrollment from a course.")
+    public boolean removeStudent(@PathParam("enrollmentId") Long enrollmentId) {
+        return enrollmentService.removeEnrollment(enrollmentId);
+    }
 }

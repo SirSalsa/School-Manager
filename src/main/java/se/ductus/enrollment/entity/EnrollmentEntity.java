@@ -35,4 +35,8 @@ public class EnrollmentEntity {
     public Enrollment toDto(){
         return new Enrollment(id, student.id, course.id, grade);
     }
+
+    public void setGrade(Grade grade) {
+        this.grade = grade;
+    }
 }

@@ -2,6 +2,7 @@ package se.ductus.enrollment.service;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
+import jakarta.ws.rs.NotFoundException;
 import se.ductus.enrollment.dto.*;
 import se.ductus.enrollment.entity.EnrollmentEntity;
 import se.ductus.enrollment.repository.EnrollmentRepository;
@@ -37,6 +38,22 @@ public class EnrollmentService {
     }
 
     // TODO: Add enrollment search filters for grade and passing status.
-    // TODO: Update a student's grade for a course.
-    // TODO: Remove a student from a course.
+
+    @Transactional
+    public Enrollment updateEnrollment(EnrollmentUpdateRequest request) {
+        EnrollmentEntity entity = enrollmentRepository.findById(request.id());
+
+        if (entity == null) {
+            throw new NotFoundException("Enrollment not found");
+        }
+
+        entity.setGrade(request.grade());
+
+        return entity.toDto();
+    }
+
+    @Transactional
+    public boolean removeEnrollment(Long enrollmentId) {
+        return enrollmentRepository.deleteById(enrollmentId);
+    }
 }
